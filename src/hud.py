@@ -182,7 +182,22 @@ class HUDRenderer:
             for i in range(1, len(traj)):
                 alpha = i / len(traj)
                 c_ = tuple(int(x * alpha) for x in color)
-                cv2.line(frame, traj[i-1], traj[i], c_, 1)
+                # Ensure points are integer (x, y) tuples for OpenCV
+                def _to_point(p):
+                    try:
+                        # numpy array, list or tuple
+                        if hasattr(p, '__iter__'):
+                            x, y = p[0], p[1]
+                        else:
+                            # single scalar? fall back
+                            return (int(p), int(p))
+                        return (int(round(float(x))), int(round(float(y))))
+                    except Exception:
+                        return (0, 0)
+
+                p1 = _to_point(traj[i-1])
+                p2 = _to_point(traj[i])
+                cv2.line(frame, p1, p2, c_, 1)
         return frame
 
     # ── Lost child highlight ──────────────────────────────────────────────
