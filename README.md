@@ -1,185 +1,253 @@
-# AI Crowd Detection System
+<div align="center">
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Python](https://img.shields.io/badge/python-3.8%2B-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-green)
+# 👁️ AI Crowd Detection System
 
-An advanced AI-powered real-time crowd detection, tracking, and analysis system designed to monitor large gatherings, manage crowd density, provide safety alerts, and detect anomalies in populated areas.
+### 🛰️ Real-Time Crowd Detection, Tracking & Safety Intelligence Platform
 
-## Table of Contents
+**An advanced AI-powered system for monitoring large gatherings, managing crowd density, and detecting anomalies before they become incidents.**
 
-- [Features](#features)
-- [System Architecture](#system-architecture)
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Project Structure](#project-structure)
-- [Core Modules](#core-modules)
-- [Web Dashboard](#web-dashboard)
-- [API Reference](#api-reference)
-- [Advanced Features](#advanced-features)
-- [Performance](#performance)
-- [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
-- [License](#license)
+![Version](https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge)
+![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![YOLOv8](https://img.shields.io/badge/YOLOv8-Detection-00FFFF?style=for-the-badge&logo=yolo&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Dashboard-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-success?style=for-the-badge)
 
-## Features
+</div>
 
-### Core Detection & Tracking
-- **Real-time Person Detection**: YOLOv8-based detection with 95%+ accuracy
-- **Multi-Object Tracking**: SORT algorithm for persistent ID assignment
-- **Trajectory History**: Complete movement history for each detected person
-- **GPU Acceleration**: CUDA/ONNX support for high-speed inference
+<br>
 
-### Crowd Analysis
-- **Density Monitoring**: Grid-based density calculation with occupancy tracking
-- **Heatmap Generation**: Visual representation of crowd concentration
-- **Capacity Management**: Automatic capacity thresholds and alerts
-- **Zone-Based Analysis**: Customizable restricted zones and safe zones
+<div align="center">
 
-### Safety & Alerts
-- **4-Level Alert System**: SAFE → WARNING → DANGER → CRITICAL
-- **Smart Escalation**: Context-aware alert escalation logic
-- **Multi-Channel Notifications**: 
-  - Visual alerts (HUD overlay)
-  - Audio warnings (text-to-speech)
-  - Voice announcements
-  - Email/SMS via Twilio
-  - Web push notifications
+## 🎯 95%+ Detection Accuracy · 45+ FPS on GPU · 4-Level Alert Escalation
 
-### Advanced Features
-- **Behavioral Classification**: Suspicious activity detection
-- **Social Distance Monitoring**: Proximity alert system
-- **Lost Child Detection**: Isolated person and child detection
-- **Acoustic Analysis**: Sound-based anomaly detection
-- **Restricted Zone Enforcement**: Geofencing and boundary violations
-- **Weather Integration**: Crowd behavior correlation with weather
-- **Movement Analysis**: Crowd flow patterns and congestion prediction
-- **Digital Twin**: 3D visualization and simulation
+</div>
 
-### Reporting & Explainability
-- **AI Explainability**: LIME/SHAP-based model interpretation
-- **Automated Reports**: PDF/HTML incident reports
-- **Event Recording**: Video segment extraction for incidents
-- **Analytics Dashboard**: Historical data visualization
-- **Behavior Insights**: Movement patterns and anomaly analysis
+<br>
 
-### Web Dashboard
-- **Live Video Stream**: MJPEG video with overlaid detections
-- **Real-time Metrics**: Live density, crowd level, alert status
-- **Interactive Map**: Zone configuration and heat mapping
-- **Mobile Support**: Responsive design for all devices
-- **WebSocket Updates**: Sub-100ms latency updates
+## 📌 Overview
 
-## System Architecture
+**AI Crowd Detection System** is an advanced, AI-powered real-time platform that monitors large gatherings, manages crowd density, provides safety alerts, and detects behavioral anomalies in populated areas.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    INPUT SOURCES                             │
-│   (Webcam, RTSP Stream, Video File, Simulator)              │
-└─────────────────────────────────────────────────────────────┘
-                            ↓
-┌─────────────────────────────────────────────────────────────┐
-│               VIDEO CAPTURE & PREPROCESSING                  │
-│                    (src/detector.py)                         │
-└─────────────────────────────────────────────────────────────┘
-                            ↓
-┌─────────────────────────────────────────────────────────────┐
-│              YOLOV8 PERSON DETECTION                         │
-│          (95%+ accuracy, 45+ FPS on GPU)                    │
-└─────────────────────────────────────────────────────────────┘
-                            ↓
-┌─────────────────────────────────────────────────────────────┐
-│         MULTI-OBJECT TRACKING (SORT)                         │
-│      Persistent IDs & Trajectory Management                  │
-│                  (src/tracker.py)                            │
-└─────────────────────────────────────────────────────────────┘
-                            ↓
-        ┌──────────────────┬──────────────────┐
-        ↓                  ↓                  ↓
-   ┌─────────────┐  ┌──────────────┐  ┌──────────────┐
-   │   DENSITY   │  │  BEHAVIORAL  │  │  MOVEMENT    │
-   │  ANALYTICS  │  │ CLASSIFIER   │  │  ANALYSIS    │
-   │(src/density)│  │(src/behavior)│  │(src/movement)│
-   └─────────────┘  └──────────────┘  └──────────────┘
-        ↓                  ↓                  ↓
-        └──────────────────┬──────────────────┘
-                            ↓
-        ┌──────────────────────────────────────┐
-        │  ALERT ENGINE & ESCALATION LOGIC     │
-        │        (src/alerts.py)               │
-        └──────────────────────────────────────┘
-                            ↓
-        ┌──────────────┬────────────┬──────────────┐
-        ↓              ↓            ↓              ↓
-    ┌────────┐  ┌─────────────┐ ┌────────┐  ┌──────────┐
-    │  HUD   │  │  VOICE      │ │ AUDIO  │  │TWILIO    │
-    │OVERLAY │  │  ALERTS     │ │ALERTS  │  │NOTIF     │
-    └────────┘  └─────────────┘ └────────┘  └──────────┘
-                            ↓
-        ┌──────────────────────────────────────┐
-        │   PREDICTION & FORECASTING           │
-        │        (src/predictor.py)            │
-        └──────────────────────────────────────┘
-                            ↓
-        ┌──────────────────────────────────────┐
-        │   WEB DASHBOARD & API SERVER         │
-        │        (web/server.py)               │
-        └──────────────────────────────────────┘
-                            ↓
-        ┌──────────────────────────────────────┐
-        │   LOGGING & REPORTING                │
-        │  (src/reporter.py, src/logger.py)   │
-        └──────────────────────────────────────┘
-```
+Built on **YOLOv8** detection and **SORT** multi-object tracking, it fuses computer vision with predictive analytics to give operators a single, real-time command view of crowd safety — from a single CCTV feed to a full multi-zone event.
 
-## Installation
+<br>
 
-### Requirements
-- **Python**: 3.8 or higher
-- **OS**: Windows, macOS, Linux
-- **RAM**: 8GB minimum (16GB recommended)
-- **GPU**: NVIDIA GPU with CUDA support (optional but recommended)
-- **Webcam or Video Feed**: For input
+---
 
-### Step 1: Clone the Repository
+## 🏆 Key Features
+
+### 🔍 Core Detection & Tracking
+
+| | Capability | Detail |
+|---|---|---|
+| 🎯 | **Real-Time Person Detection** | YOLOv8-based, 95%+ accuracy |
+| 🔗 | **Multi-Object Tracking** | SORT algorithm with persistent ID assignment |
+| 🧭 | **Trajectory History** | Full movement history per detected person |
+| ⚡ | **GPU Acceleration** | CUDA / ONNX support for high-speed inference |
+
+<br>
+
+### 📊 Crowd Analysis
+
+| | Capability | Detail |
+|---|---|---|
+| 🗺️ | **Density Monitoring** | Grid-based density + occupancy tracking |
+| 🔥 | **Heatmap Generation** | Visual representation of crowd concentration |
+| 🚧 | **Capacity Management** | Automatic thresholds and alerts |
+| 🧩 | **Zone-Based Analysis** | Customizable restricted & safe zones |
+
+<br>
+
+### 🚨 Safety & Alerts
+
+<div align="center">
+
+### `SAFE` → `WARNING` → `DANGER` → `CRITICAL`
+
+</div>
+
+- 🧠 **Smart Escalation** — context-aware alert escalation logic
+- 📢 **Multi-Channel Notifications** — HUD overlay, text-to-speech, voice announcements, Email/SMS (Twilio), web push
+
+<br>
+
+### 🧬 Advanced Intelligence
+
+| | | |
+|---|---|---|
+| 🕵️ Behavioral Classification | 📏 Social Distance Monitoring | 🧒 Lost Child Detection |
+| 🔊 Acoustic Anomaly Detection | 🚫 Restricted Zone Enforcement | 🌦️ Weather Correlation |
+| 🌊 Crowd Flow Prediction | 🏗️ Digital Twin (3D) | 🧠 AI Explainability (LIME/SHAP) |
+
+<br>
+
+### 🖥️ Web Dashboard
+
+- 📡 Live MJPEG video stream with overlaid detections
+- 📈 Real-time metrics — density, crowd level, alert status
+- 🗺️ Interactive zone map + heat mapping
+- 📱 Fully responsive, mobile-ready
+- ⚡ Sub-100ms WebSocket updates
+
+<br>
+
+---
+
+## 🏗️ System Architecture
+                ╔══════════════════════════════════╗
+                ║         📡 INPUT SOURCES           ║
+                ║  Webcam · RTSP · Video · Simulator ║
+                ╚═══════════════════╤════════════════╝
+                                    │
+                                    ▼
+                ┌────────────────────────────────────┐
+                │   🎞️ VIDEO CAPTURE & PREPROCESSING   │
+                └───────────────────┬────────────────┘
+                                    │
+                                    ▼
+                ┌────────────────────────────────────┐
+                │   🎯 YOLOv8 PERSON DETECTION          │
+                │   95%+ Accuracy · 45+ FPS (GPU)       │
+                └───────────────────┬────────────────┘
+                                    │
+                                    ▼
+                ┌────────────────────────────────────┐
+                │   🔗 SORT MULTI-OBJECT TRACKING       │
+                │   Persistent IDs + Trajectories       │
+                └───────────────────┬────────────────┘
+                                    │
+        ┌───────────────────────────┼───────────────────────────┐
+        ▼                           ▼                           ▼
+┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
+
+│  🗺️ DENSITY         │       │  🕵️ BEHAVIORAL       │       │  🌊 MOVEMENT         │
+
+│  ANALYTICS          │       │  CLASSIFIER          │       │  ANALYSIS            │
+
+└─────────┬────────┘       └─────────┬────────┘       └─────────┬────────┘
+
+└───────────────────────────┼───────────────────────────┘
+
+▼
+
+┌────────────────────────────────────┐
+
+│  🚨 ALERT ENGINE & ESCALATION LOGIC   │
+
+│  SAFE → WARNING → DANGER → CRITICAL   │
+
+└───────────────────┬────────────────┘
+
+│
+
+┌──────────────┬────────────┴───────────┬──────────────┐
+
+▼              ▼                        ▼              ▼
+
+┌──────────┐  ┌──────────────┐        ┌──────────────┐ ┌──────────┐
+
+│ 🖥️ HUD     │  │ 🗣️ VOICE       │        │ 🔊 AUDIO       │ │ 📲 TWILIO  │
+
+│ OVERLAY   │  │ ALERTS         │        │ ALERTS         │ │ NOTIFY     │
+
+└──────────┘  └──────────────┘        └──────────────┘ └──────────┘
+
+│
+
+▼
+
+┌────────────────────────────────────┐
+
+│  🔮 PREDICTION & FORECASTING          │
+
+└───────────────────┬────────────────┘
+
+│
+
+▼
+
+┌────────────────────────────────────┐
+
+│  🌐 WEB DASHBOARD & API SERVER        │
+
+│  FastAPI + WebSocket (Real-Time)      │
+
+└───────────────────┬────────────────┘
+
+│
+
+▼
+
+┌────────────────────────────────────┐
+
+│  🧾 LOGGING & AUTOMATED REPORTING      │
+
+│  PDF / HTML Incident Reports          │
+
+└────────────────────────────────────┘
+
+<br>
+
+---
+
+## 🚨 Alert Levels
+
+<div align="center">
+
+| 🟢 SAFE | 🟡 WARNING | 🟠 DANGER | 🔴 CRITICAL |
+|:---:|:---:|:---:|:---:|
+| `0–70%` | `70–85%` | `85–95%` | `95%+` |
+| Normal capacity | Approaching limit | High risk | Immediate action |
+
+</div>
+
+<br>
+
+---
+
+## 🧰 Tech Stack
+
+<div align="center">
+
+| Layer | Technology |
+|:---:|:---:|
+| 🎯 **Detection** | YOLOv8 (Ultralytics) |
+| 🔗 **Tracking** | SORT (Kalman Filter + Hungarian Algorithm) |
+| 🐍 **Backend** | Python, FastAPI, WebSocket |
+| 🌐 **Dashboard** | HTML5, MJPEG Streaming, Responsive UI |
+| ⚡ **Acceleration** | CUDA, ONNX Runtime |
+| 📲 **Notifications** | Twilio (SMS/Email), Text-to-Speech |
+| 🗄️ **Storage** | SQLite |
+
+</div>
+
+<br>
+
+---
+
+## ⚙️ Installation
+
+**Requirements:** Python 3.8+ · 8GB RAM (16GB recommended) · Optional NVIDIA GPU (CUDA)
+
 ```bash
 git clone https://github.com/kirishipathi/AI_CROWD__.git
 cd AI_CROWD_DETECTION
-```
 
-### Step 2: Automated Setup (Recommended)
-```bash
-# On Linux/macOS
-chmod +x setup.sh
-./setup.sh
+# Automated setup
+chmod +x setup.sh && ./setup.sh
 
-# On Windows
-setup.sh
-```
-
-### Step 3: Manual Setup Alternative
-```bash
-# Create virtual environment
+# OR manual setup
 python -m venv venv
-
-# Activate virtual environment
-# On Windows
-venv\Scripts\activate
-# On Linux/macOS
-source venv/bin/activate
-
-# Install dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Configure GPU support (optional)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 ```
 
-## Quick Start
+<br>
 
-### Basic Usage
+---
+
+## 🚀 Quick Start
+
 ```bash
 # Run with webcam
 python main.py
@@ -190,489 +258,152 @@ python main.py --video path/to/video.mp4
 # Run with RTSP stream
 python main.py --rtsp rtsp://camera-ip:554/stream
 
-# Run with simulator (for testing)
+# Run with simulator (testing)
 python main.py --simulator
 ```
 
-### Launch Options
-```bash
-# Start dashboard only
-python launch.py --dashboard-only
+<div align="center">
 
-# Start with detailed logging
-python main.py --verbose
+| Endpoint | Purpose |
+|:---:|:---:|
+| `http://localhost:8000` | 🖥️ Live Dashboard |
+| `ws://localhost:8000/ws` | ⚡ Real-Time WebSocket Feed |
 
-# Use specific config file
-python main.py --config config/custom_settings.py
+</div>
 
-# Record output video
-python main.py --record output.mp4
-```
-
-## Configuration
-
-### Environment Variables
-Create a `.env` file in the project root:
-```env
-# API Configuration
-API_HOST=0.0.0.0
-API_PORT=8000
-
-# Model Configuration
-YOLO_MODEL=yolov8m.pt
-YOLO_CONFIDENCE=0.5
-YOLO_IOU_THRESHOLD=0.45
-
-# Crowd Management
-MAX_CAPACITY=500
-WARNING_CAPACITY_PCT=70
-DANGER_CAPACITY_PCT=85
-
-# Alert System
-ALERT_COOLDOWN_SECONDS=30
-ENABLE_VOICE_ALERTS=true
-ENABLE_SMS_ALERTS=false
-
-# Recording
-RECORDING_DIR=./recordings
-ENABLE_VIDEO_RECORDING=true
-
-# Twilio (for SMS/Email)
-TWILIO_ACCOUNT_SID=your_sid
-TWILIO_AUTH_TOKEN=your_token
-TWILIO_PHONE_NUMBER=+1234567890
-
-# Database
-DATABASE_URL=sqlite:///./crowd_detection.db
-
-# Logging
-LOG_LEVEL=INFO
-LOG_DIR=./logs
-```
-
-### Advanced Settings
-Edit configuration files in the `config/` directory for fine-tuning:
-- **Detection thresholds**: Confidence, IOU parameters
-- **Tracking parameters**: Max age, min hits for track confirmation
-- **Density grid**: Resolution and thresholds
-- **Zone definitions**: Restricted areas and safe zones
-- **Alert behavior**: Escalation rules and cooldown periods
-
-## Usage
-
-### Example 1: Real-time Crowd Monitoring
-```python
-from src.detector import YOLOv8Detector
-from src.tracker import Tracker
-from src.density import DensityAnalyzer
-
-# Initialize components
-detector = YOLOv8Detector()
-tracker = Tracker()
-density_analyzer = DensityAnalyzer(frame_width=1920, frame_height=1080)
-
-# Main loop
-import cv2
-cap = cv2.VideoCapture(0)
-
-while True:
-    ret, frame = cap.read()
-    if not ret:
-        break
-    
-    # Detect people
-    detections = detector.detect(frame)
-    
-    # Track them
-    tracks = tracker.update(detections)
-    
-    # Analyze density
-    density_info = density_analyzer.analyze(tracks)
-    
-    # Display
-    cv2.imshow("Crowd Detection", frame)
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-```
-
-### Example 2: Custom Alert Handler
-```python
-from src.alerts import AlertEngine, Alert, ALERT_CRITICAL
-
-class CustomAlertHandler:
-    def __init__(self):
-        self.alert_engine = AlertEngine()
-        self.alert_engine.register_callback(self.on_alert)
-    
-    def on_alert(self, alert: Alert):
-        if alert.level == ALERT_CRITICAL:
-            # Custom critical alert action
-            self.send_emergency_notification()
-            self.record_incident()
-    
-    def send_emergency_notification(self):
-        # Implement your notification logic
-        pass
-    
-    def record_incident(self):
-        # Implement incident recording
-        pass
-```
-
-### Example 3: Zone Monitoring
-```python
-from src.zone_manager import ZoneManager
-
-zone_manager = ZoneManager()
-
-# Define restricted zone
-restricted_zone = {
-    'name': 'VIP Area',
-    'polygon': [(100, 100), (200, 100), (200, 200), (100, 200)],
-    'type': 'restricted'
-}
-
-zone_manager.add_zone(restricted_zone)
-
-# Check if person violates zone
-def process_frame(tracks):
-    for track in tracks:
-        if zone_manager.is_in_restricted_zone(track):
-            print(f"Alert: Person {track.id} in restricted zone!")
-```
-
-## Project Structure
-
-```
-AI_CROWD_DETECTION/
-├── README.md                          # This file
-├── requirements.txt                   # Python dependencies
-├── main.py                            # Main pipeline orchestrator
-├── launch.py                          # Application launcher
-├── setup.sh                           # Setup script
-├── run.sh                             # Run script
-├── start.sh                           # Start script
-│
-├── config/                            # Configuration files
-│   ├── settings.py                    # Global settings
-│   ├── zones.json                     # Zone definitions
-│   └── alerts_config.json             # Alert configurations
-│
-├── src/                               # Core modules
-│   ├── __init__.py
-│   ├── detector.py                    # YOLOv8 person detection
-│   ├── tracker.py                     # SORT multi-object tracking
-│   ├── density.py                     # Crowd density analysis
-│   ├── movement.py                    # Movement pattern analysis
-│   ├── behavior_classifier.py         # Behavioral anomaly detection
-│   ├── alerts.py                      # Alert system & escalation
-│   ├── notifications.py               # Multi-channel notifications
-│   ├── voice_alert.py                 # Voice/audio alerts
-│   ├── acoustic.py                    # Acoustic anomaly detection
-│   ├── social_distance.py             # Social distance monitoring
-│   ├── restricted_zones.py            # Zone management & violations
-│   ├── lost_child.py                  # Lost child/person detection
-│   ├── weather.py                     # Weather integration
-│   ├── hud.py                         # HUD overlay rendering
-│   ├── predictor.py                   # Prediction & forecasting
-│   ├── digital_twin.py                # 3D digital twin
-│   ├── explainability.py              # AI model explainability
-│   ├── reporter.py                    # Report generation (PDF/HTML)
-│   ├── recorder.py                    # Video recording & segment extraction
-│   ├── simulator.py                   # Test data simulator
-│   ├── logger.py                      # Logging system
-│   ├── llm_report.py                  # LLM-based report generation
-│   ├── cluster_analysis.py            # Clustering analysis
-│   ├── zone_manager.py                # Zone management
-│   └── onnx_exporter.py               # ONNX model export
-│
-├── web/                               # Web dashboard
-│   ├── server.py                      # FastAPI backend
-│   └── templates/
-│       ├── dashboard.html             # Main dashboard UI
-│       └── mobile.html                # Mobile-responsive UI
-│
-└── install-quick.sh                   # Quick installation script
-```
-
-## Core Modules
-
-### detector.py - YOLOv8 Detection
-Performs real-time person detection with:
-- Multi-scale detection
-- Confidence filtering
-- NMS (Non-Maximum Suppression)
-- GPU acceleration
-
-### tracker.py - SORT Tracking
-Maintains persistent identities using:
-- Kalman Filtering for motion prediction
-- Hungarian Algorithm for assignment
-- Trajectory history per track
-- Hierarchical data structure
-
-### density.py - Crowd Density
-Computes metrics including:
-- Grid-based density heatmaps
-- Occupancy percentages
-- Capacity utilization
-- Anomaly detection
-
-### behavior_classifier.py - Behavior Analysis
-Detects suspicious activities like:
-- Loitering
-- Running
-- Fighting
-- Unusual movements
-
-### alerts.py - Alert System
-4-level alert mechanism:
-- SAFE (0-70% capacity)
-- WARNING (70-85% capacity)
-- DANGER (85-95% capacity)
-- CRITICAL (95%+ capacity)
-
-## Web Dashboard
-
-### Features
-- **Live Video Stream**: Real-time video with detections
-- **Metrics Panel**: Current crowd metrics
-- **Alert History**: Recent alerts and events
-- **Zone Map**: Visual zone representation
-- **Analytics**: Historical trends and statistics
-- **Mobile Support**: Full responsive design
-
-### Access
-- **URL**: `http://localhost:8000`
-- **Default Port**: 8000
-- **WebSocket Port**: 8000 (same)
-
-### Real-time Updates
-Dashboard updates via WebSocket with:
-- Video frames (MJPEG)
-- Metrics (100ms interval)
-- Alerts (real-time)
-- Zone data (real-time)
-
-## API Reference
-
-### WebSocket API
-```javascript
-// Connect to WebSocket
-const ws = new WebSocket('ws://localhost:8000/ws');
-
-// Receive metrics
-ws.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-    console.log('Current density:', data.density);
-    console.log('Alert level:', data.alert_level);
-};
-
-// Send zone update
-ws.send(JSON.stringify({
-    type: 'zone_update',
-    zone_id: 'zone_1',
-    enabled: true
-}));
-```
-
-### HTTP API
-```bash
-# Get current metrics
-curl http://localhost:8000/api/metrics
-
-# Get alert history
-curl http://localhost:8000/api/alerts/history?limit=50
-
-# Get zone status
-curl http://localhost:8000/api/zones/status
-
-# Download report
-curl http://localhost:8000/api/reports/latest -o report.pdf
-```
-
-## Advanced Features
-
-### 1. Social Distance Monitoring
-Monitors minimum distances between people:
-```python
-from src.social_distance import SocialDistanceChecker
-
-checker = SocialDistanceChecker(min_distance_pixels=100)
-violations = checker.check(tracks)
-```
-
-### 2. Lost Child Detection
-Identifies isolated individuals:
-```python
-from src.lost_child import LostChildDetector
-
-detector = LostChildDetector(isolation_radius=200)
-lost_persons = detector.detect(tracks)
-```
-
-### 3. Behavioral Classification
-Classifies suspicious behaviors:
-```python
-from src.behavior_classifier import BehaviorClassifier
-
-classifier = BehaviorClassifier()
-behaviors = classifier.classify(tracks)
-```
-
-### 4. Acoustic Analysis
-Detects abnormal sounds:
-```python
-from src.acoustic import AcousticAnalyzer
-
-analyzer = AcousticAnalyzer()
-anomalies = analyzer.detect()
-```
-
-### 5. Digital Twin
-3D visualization and simulation:
-```python
-from src.digital_twin import DigitalTwin
-
-twin = DigitalTwin(frame_width=1920, frame_height=1080)
-twin.render(tracks, detections)
-```
-
-## Performance
-
-### Benchmarks (on RTX 3060 GPU)
-- **Detection**: 45-60 FPS (YOLOv8m)
-- **Tracking**: 60+ FPS
-- **Overall Pipeline**: 25-45 FPS (full processing)
-- **Memory Usage**: 4-6 GB
-- **Inference Time**: ~22ms per frame
-
-### Optimization Tips
-1. Use YOLOv8s or YOLOv8n for faster inference
-2. Reduce input resolution (720p instead of 1080p)
-3. Enable ONNX Runtime for 30-40% speedup
-4. Use GPU acceleration (CUDA/TensorRT)
-5. Adjust density grid resolution based on needs
-
-### Scaling
-- **Single camera**: Handles 720p@30fps easily
-- **Multiple cameras**: Use multi-threading or separate processes
-- **Cloud deployment**: Compatible with AWS, Azure, GCP
-- **Edge devices**: Quantized models available
-
-## Troubleshooting
-
-### Common Issues
-
-**1. CUDA Not Available**
-```bash
-# Verify CUDA installation
-python -c "import torch; print(torch.cuda.is_available())"
-
-# Reinstall PyTorch with CUDA
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-```
-
-**2. Out of Memory (OOM)**
-```bash
-# Reduce model size
-export YOLO_MODEL=yolov8s.pt
-
-# Use smaller input resolution
-python main.py --input-size 640
-```
-
-**3. Low FPS Performance**
-```bash
-# Check GPU utilization
-nvidia-smi
-
-# Enable ONNX Runtime
-python main.py --use-onnx
-
-# Skip some processing
-python main.py --skip-acoustic --skip-digital-twin
-```
-
-**4. Camera Not Detected**
-```bash
-# List available cameras
-python -c "import cv2; print(cv2.getBuildInfo())"
-
-# Try different camera index
-python main.py --camera-id 1
-```
-
-**5. Web Dashboard Not Accessible**
-```bash
-# Check if port is in use
-netstat -an | grep 8000
-
-# Use different port
-python main.py --api-port 9000
-```
-
-## Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Setup
-```bash
-# Install dev dependencies
-pip install -r requirements-dev.txt
-
-# Run tests
-pytest tests/
-
-# Run linter
-flake8 src/
-
-# Format code
-black src/
-```
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Citation
-
-If you use this project in your research or applications, please cite:
-
-```bibtex
-@software{ai_crowd_detection_2024,
-  author = {Kirishipathi},
-  title = {AI Crowd Detection System},
-  year = {2024},
-  url = {https://github.com/kirishipathi/AI_CROWD__}
-}
-```
-
-## Support
-
-For issues, questions, or suggestions:
-- **Issues**: [GitHub Issues](https://github.com/kirishipathi/AI_CROWD__/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/kirishipathi/AI_CROWD__/discussions)
-- **Email**: contact@example.com
-
-## Acknowledgments
-
-- YOLOv8 by Ultralytics
-- SORT tracking algorithm
-- FastAPI framework
-- OpenCV community
+<br>
 
 ---
 
-**Last Updated**: June 2024
-**Version**: 1.0.0
-**Status**: Active Development
+## 📡 API Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/metrics` | 📊 Current crowd metrics |
+| `GET` | `/api/alerts/history` | 🚨 Recent alert history |
+| `GET` | `/api/zones/status` | 🧩 Zone status |
+| `GET` | `/api/reports/latest` | 📄 Download latest report (PDF) |
+| `WS` | `/ws` | 🔌 Live metrics + alert stream |
+
+<br>
+
+---
+
+## ⚡ Performance Benchmarks *(RTX 3060 GPU)*
+
+<div align="center">
+
+| Metric | Result |
+|:---:|:---:|
+| **Detection (YOLOv8m)** | 45–60 FPS |
+| **Tracking** | 60+ FPS |
+| **Full Pipeline** | 25–45 FPS |
+| **Inference Time** | ~22ms / frame |
+| **Memory Usage** | 4–6 GB |
+
+</div>
+
+<br>
+
+---
+
+## 📂 Project Structure
+AI_CROWD_DETECTION/
+
+├── main.py                 # Pipeline orchestrator
+
+├── launch.py                # Application launcher
+
+│
+
+├── config/                  # Settings, zones, alert config
+
+│
+
+├── src/                      # Core intelligence modules
+
+│   ├── detector.py            # YOLOv8 detection
+
+│   ├── tracker.py             # SORT tracking
+
+│   ├── density.py             # Crowd density analytics
+
+│   ├── behavior_classifier.py # Anomaly detection
+
+│   ├── alerts.py               # Escalation engine
+
+│   ├── digital_twin.py         # 3D simulation
+
+│   ├── predictor.py            # Forecasting
+
+│   └── reporter.py             # PDF/HTML reports
+
+│
+
+└── web/                      # FastAPI dashboard + UI
+
+├── server.py
+
+└── templates/
+
+<br>
+
+---
+
+<div align="center">
+
+## 🎯 Why It Matters
+
+</div>
+
+<div align="center">
+
+| 🛡️ | ⏱️ | 🧠 | 📊 |
+|---|---|---|---|
+| **Prevents crowd-crush incidents before they happen** | **Sub-100ms real-time response** | **Explainable AI, not a black box** | **Turns raw video into actionable safety intelligence** |
+
+</div>
+
+<br>
+
+---
+
+## 🤝 Contributing
+
+```bash
+git checkout -b feature/amazing-feature
+git commit -m "Add amazing feature"
+git push origin feature/amazing-feature
+```
+
+Then open a Pull Request — contributions are welcome!
+
+<br>
+
+---
+
+<div align="center">
+
+## 👤 Author
+
+### **Kirishipathi**
+
+📌 *Project: AI Crowd Detection System*
+
+</div>
+
+<br>
+
+---
+
+<div align="center">
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+<br>
+
+# ⭐ Star this repository if you found it useful!
+
+</div>
